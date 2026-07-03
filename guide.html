@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBL Gold Loan Voice Bot — Portal User Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #1e40af;
+            --blue-light: #3b82f6;
+            --blue-pale: rgba(59,130,246,0.08);
+            --red: #dc2626;
+            --red-pale: rgba(220,38,38,0.08);
+            --green: #10b981;
+            --green-pale: rgba(16,185,129,0.08);
+            --amber: #f59e0b;
+            --amber-pale: rgba(245,158,11,0.08);
+            --bg: #f0f4ff;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --sidebar-w: 280px;
+            --header-h: 64px;
+            --radius: 12px;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+        }
+
+        /* ── Sidebar ───────────────────────────────────────── */
+        .sidebar {
+            width: var(--sidebar-w);
+            height: 100vh;
+            position: fixed;
+            top: 0; left: 0;
+            background: var(--blue);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            padding: 24px 22px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-brand img { height: 32px; filter: brightness(0) invert(1); }
+
+        .sidebar-brand .brand-sub {
+            font-size: 0.68rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .sidebar-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            padding: 20px 22px 8px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border-left-color: #93c5fd;
+        }
+
+        .sidebar nav a .nav-num {
+            width: 22px; height: 22px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 16px 22px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ── Main Content ──────────────────────────────────── */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            z-index: 90;
+        }
+
+        .top-bar h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .top-bar .version-badge {
+            background: var(--blue-pale);
+            color: var(--blue-light);
+            border: 1px solid rgba(59,130,246,0.2);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .content {
+            padding: 48px;
+            max-width: 960px;
+        }
+
+        /* ── Sections ──────────────────────────────────────── */
+        .guide-section {
+            margin-bottom: 72px;
+            scroll-margin-top: calc(var(--header-h) + 24px);
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--blue-light);
+            margin-bottom: 12px;
+        }
+
+        .section-eyebrow .step-pill {
+            background: var(--blue-pale);
+            border: 1px solid rgba(59,130,246,0.2);
+            padding: 2px 10px;
+            border-radius: 99px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .section-intro {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+            max-width: 720px;
+            line-height: 1.7;
+        }
+
+        hr.section-rule {
+            border: none;
+            border-top: 2px solid var(--border);
+            margin-bottom: 28px;
+        }
+
+        /* ── Cards / Boxes ─────────────────────────────────── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title .icon-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* credential box */
+        .cred-box {
+            background: #0f172a;
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+        }
+
+        .cred-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .cred-row:last-child { border-bottom: none; }
+
+        .cred-role {
+            width: 80px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+
+        .role-admin { background: rgba(59,130,246,0.2); color: #93c5fd; }
+        .role-client { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+
+        .cred-detail {
+            display: flex;
+            gap: 32px;
+            flex: 1;
+        }
+
+        .cred-field label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .cred-field code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            font-weight: 600;
+            background: rgba(255,255,255,0.06);
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        .cred-access {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* steps */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .step:last-child { border-bottom: none; }
+
+        .step-num {
+            width: 36px; height: 36px;
+            background: var(--blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-body h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .step-body p {
+            font-size: 0.875rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* feature grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 4px 20px rgba(30,64,175,0.08);
+        }
+
+        .feature-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* alert boxes */
+        .alert {
+            display: flex;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+        .alert-blue { background: var(--blue-pale); border: 1px solid rgba(59,130,246,0.2); color: #1e40af; }
+        .alert-green { background: var(--green-pale); border: 1px solid rgba(16,185,129,0.2); color: #065f46; }
+        .alert-amber { background: var(--amber-pale); border: 1px solid rgba(245,158,11,0.2); color: #78350f; }
+        .alert-red { background: var(--red-pale); border: 1px solid rgba(220,38,38,0.2); color: #7f1d1d; }
+
+        /* table */
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .guide-table th {
+            background: #f8fafc;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .guide-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: top;
+        }
+
+        .guide-table tr:last-child td { border-bottom: none; }
+        .guide-table tr:hover td { background: #f8fafc; }
+
+        .guide-table td code {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            color: var(--blue);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .badge-blue { background: var(--blue-pale); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+        .badge-green { background: var(--green-pale); color: #065f46; border: 1px solid rgba(16,185,129,0.2); }
+        .badge-red { background: var(--red-pale); color: var(--red); border: 1px solid rgba(220,38,38,0.2); }
+        .badge-amber { background: var(--amber-pale); color: #78350f; border: 1px solid rgba(245,158,11,0.2); }
+        .badge-purple { background: rgba(99,102,241,0.08); color: #4338ca; border: 1px solid rgba(99,102,241,0.2); }
+
+        /* mock UI illustrations */
+        .mock-kpi {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .mock-kpi-card {
+            background: linear-gradient(135deg, #1e40af 0%, #0284c7 100%);
+            border-radius: 10px;
+            padding: 16px;
+            color: white;
+        }
+
+        .mock-kpi-card.green { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
+        .mock-kpi-card.amber { background: linear-gradient(135deg, #78350f 0%, #f59e0b 100%); }
+        .mock-kpi-card.red { background: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%); }
+
+        .mock-kpi-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+        .mock-kpi-value { font-size: 1.6rem; font-weight: 800; margin: 4px 0; letter-spacing: -1px; }
+        .mock-kpi-sub { font-size: 0.65rem; opacity: 0.7; }
+
+        /* chart mock */
+        .mock-chart {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin: 16px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* disposition pills illustration */
+        .disp-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        /* hero banner */
+        .hero {
+            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #0284c7 100%);
+            border-radius: 16px;
+            padding: 40px 48px;
+            color: white;
+            margin-bottom: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px; right: 80px;
+            width: 200px; height: 200px;
+            background: rgba(220,38,38,0.15);
+            border-radius: 50%;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            max-width: 560px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-meta-item { font-size: 0.8rem; opacity: 0.7; }
+        .hero-meta-item strong { display: block; font-size: 1rem; opacity: 1; font-weight: 800; }
+
+        /* print */
+        @media print {
+            .sidebar { display: none; }
+            .main { margin-left: 0; }
+            .top-bar { position: relative; }
+            .content { padding: 24px; max-width: 100%; }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .main { margin-left: 0; }
+            .content { padding: 24px; }
+            .mock-kpi { grid-template-columns: repeat(2,1fr); }
+        }
+
+        /* ── TOC progress ──────────────────────────────────── */
+        .sidebar nav { padding-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══════════════════════════════════════════════ -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <img src="https://www.rbl.bank.in/themes/custom/rbl_bank/images/rbl.svg" alt="RBL">
+        <div class="brand-sub">Voice Bot Portal · User Guide</div>
+    </div>
+
+    <div class="sidebar-label">Getting Started</div>
+    <nav>
+        <a href="#overview" class="active"><span class="nav-num">1</span> Portal Overview</a>
+        <a href="#login"><span class="nav-num">2</span> Login &amp; Access</a>
+    </nav>
+
+    <div class="sidebar-label">Dashboard</div>
+    <nav>
+        <a href="#kpi"><span class="nav-num">3</span> KPI Metric Cards</a>
+        <a href="#filters"><span class="nav-num">4</span> Filter &amp; Search</a>
+        <a href="#charts"><span class="nav-num">5</span> Analytics Charts</a>
+        <a href="#table"><span class="nav-num">6</span> Call Records Table</a>
+        <a href="#drawer"><span class="nav-num">7</span> Call Detail Drawer</a>
+    </nav>
+
+    <div class="sidebar-label">Admin Features</div>
+    <nav>
+        <a href="#upload"><span class="nav-num">8</span> Upload New Log File</a>
+        <a href="#theme"><span class="nav-num">9</span> Theme &amp; Settings</a>
+        <a href="#glossary"><span class="nav-num">10</span> Glossary of Terms</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        Service Provider: iKonTel &nbsp;·&nbsp; v1.0<br>
+        <span style="opacity:0.5;">RBL Bank Gold Loan Voice Bot</span>
+    </div>
+</aside>
+
+<!-- ═══ MAIN ══════════════════════════════════════════════════ -->
+<div class="main">
+    <div class="top-bar">
+        <h1>📋 &nbsp;RBL Gold Loan Voice Bot — Complete Portal Guide</h1>
+        <span class="version-badge">Sales Team Edition · June 2026</span>
+    </div>
+
+    <div class="content">
+
+        <!-- ── HERO ─────────────────────────────────────── -->
+        <div class="hero">
+            <div class="hero-eyebrow">iKonTel · Service Provider</div>
+            <h2>Welcome to the RBL Voice Bot Analytics Portal</h2>
+            <p>This guide walks you through every feature of the portal — from logging in to reading AI call transcripts. No technical knowledge needed. Each section below is a simple step-by-step walkthrough.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item"><strong>2,096</strong> Call Records</div>
+                <div class="hero-meta-item"><strong>4</strong> Live Charts</div>
+                <div class="hero-meta-item"><strong>2</strong> User Roles</div>
+                <div class="hero-meta-item"><strong>AI</strong> Transcripts Included</div>
+            </div>
+        </div>
+
+        <!-- ══ 1. OVERVIEW ═══════════════════════════════ -->
+        <section class="guide-section" id="overview">
+            <div class="section-eyebrow"><span class="step-pill">Section 1</span> Getting Started</div>
+            <h2 class="section-title">Portal Overview</h2>
+            <p class="section-intro">The RBL Gold Loan Voice Bot Portal is a real-time analytics dashboard that shows you how the AI voice calling system performed. It displays every call attempt, its result, the customer's response (disposition), and the full AI conversation transcript.</p>
+            <hr class="section-rule">
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#dbeafe;">📊</div>
+                    <h4>Performance KPIs</h4>
+                    <p>See total calls, connected calls, Promise-to-Pay counts and contactability rates at a glance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#d1fae5;">📈</div>
+                    <h4>Live Charts</h4>
+                    <p>Four interactive charts: Hourly Activity, Outcome Distribution, Disposition Breakdown, Success Rate by Attempt.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#fef3c7;">🔍</div>
+                    <h4>Smart Filtering</h4>
+                    <p>Filter by date range, call status, attempt number, and disposition to drill into any subset of data.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#fee2e2;">💬</div>
+                    <h4>AI Transcripts</h4>
+                    <p>Click any connected call to read the full conversation between the AI bot and the customer, plus an AI-generated summary.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#ede9fe;">🔒</div>
+                    <h4>Privacy Protection</h4>
+                    <p>Phone numbers are masked by default. Use "Reveal MDNs" toggle to see full numbers when needed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#fce7f3;">📤</div>
+                    <h4>Admin Upload</h4>
+                    <p>Admin users can upload new Excel log files to replace or update the call dataset anytime.</p>
+                </div>
+            </div>
+
+            <div class="alert alert-blue">
+                <span class="alert-icon">ℹ️</span>
+                <div><strong>Powered by iKonTel.</strong> This portal is a static web application — all data is stored directly in your browser using IndexedDB. No external server or database is needed. Data is private to each device.</div>
+            </div>
+        </section>
+
+        <!-- ══ 2. LOGIN ═══════════════════════════════════ -->
+        <section class="guide-section" id="login">
+            <div class="section-eyebrow"><span class="step-pill">Section 2</span> Getting Started</div>
+            <h2 class="section-title">Login &amp; Access</h2>
+            <p class="section-intro">The portal requires a username and password before any data is shown. There are two access levels — Admin and Client. Use the credentials provided below.</p>
+            <hr class="section-rule">
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#3b82f6;"></span>Login Credentials</div>
+                <div class="cred-box">
+                    <div class="cred-row">
+                        <span class="cred-role role-admin">Admin</span>
+                        <div class="cred-detail">
+                            <div class="cred-field">
+                                <label>Username</label>
+                                <code>admin</code>
+                            </div>
+                            <div class="cred-field">
+                                <label>Password</label>
+                                <code>ikontel@2026</code>
+                            </div>
+                        </div>
+                        <span class="cred-access">Dashboard + Upload Portal</span>
+                    </div>
+                    <div class="cred-row">
+                        <span class="cred-role role-client">Client</span>
+                        <div class="cred-detail">
+                            <div class="cred-field">
+                                <label>Username</label>
+                                <code>rbl</code>
+                            </div>
+                            <div class="cred-field">
+                                <label>Password</label>
+                                <code>rbl@2026</code>
+                            </div>
+                        </div>
+                        <span class="cred-access">Dashboard only</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#10b981;"></span>How to Log In — Step by Step</div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h4>Open the Portal URL</h4>
+                            <p>Navigate to the portal link in your browser. You will be automatically redirected to the Login page if you are not already signed in.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h4>Enter Your Username</h4>
+                            <p>Type your username in the <strong>Admin Username</strong> field. Use <code>admin</code> for Admin access or <code>rbl</code> for Client access. Press <kbd style="background:#f1f5f9;padding:1px 6px;border-radius:4px;border:1px solid #e2e8f0;font-size:0.8rem;">Tab</kbd> or <kbd style="background:#f1f5f9;padding:1px 6px;border-radius:4px;border:1px solid #e2e8f0;font-size:0.8rem;">Enter</kbd> to move to the password field.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h4>Enter Your Password</h4>
+                            <p>Type the password in the <strong>Security Password</strong> field. Passwords are case-sensitive — type exactly as shown above.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <h4>Click "Sign In to Portal"</h4>
+                            <p>Click the blue button or press <kbd style="background:#f1f5f9;padding:1px 6px;border-radius:4px;border:1px solid #e2e8f0;font-size:0.8rem;">Enter</kbd>. You will be taken to the main dashboard. A loading screen will appear while the 2,096 call records are prepared.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">5</div>
+                        <div class="step-body">
+                            <h4>To Log Out</h4>
+                            <p>Click the <strong>Log Out</strong> button in the top-right navigation bar. You will be taken back to the Login page and no data will be visible until you sign in again.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-amber">
+                <span class="alert-icon">⚠️</span>
+                <div><strong>Important:</strong> Your session is stored in the browser tab. If you close the tab or clear browser data, you will need to log in again. The data itself remains stored in your browser's database.</div>
+            </div>
+        </section>
+
+        <!-- ══ 3. KPI CARDS ═══════════════════════════════ -->
+        <section class="guide-section" id="kpi">
+            <div class="section-eyebrow"><span class="step-pill">Section 3</span> Dashboard</div>
+            <h2 class="section-title">KPI Metric Cards</h2>
+            <p class="section-intro">The four cards at the top of the dashboard show the most important performance numbers at a glance. These update automatically whenever you change any filter.</p>
+            <hr class="section-rule">
+
+            <div class="mock-kpi">
+                <div class="mock-kpi-card">
+                    <div class="mock-kpi-label">Total Dial Attempts</div>
+                    <div class="mock-kpi-value">2,096</div>
+                    <div class="mock-kpi-sub">from Excel logs</div>
+                </div>
+                <div class="mock-kpi-card green">
+                    <div class="mock-kpi-label">Connected Calls</div>
+                    <div class="mock-kpi-value">423</div>
+                    <div class="mock-kpi-sub">20.18% contactability</div>
+                </div>
+                <div class="mock-kpi-card amber">
+                    <div class="mock-kpi-label">Promise to Pay (PTP)</div>
+                    <div class="mock-kpi-value">87</div>
+                    <div class="mock-kpi-sub">20.57% intent rate</div>
+                </div>
+                <div class="mock-kpi-card red">
+                    <div class="mock-kpi-label">Avg Talk Time</div>
+                    <div class="mock-kpi-value">N/A</div>
+                    <div class="mock-kpi-sub">not in current log</div>
+                </div>
+            </div>
+
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>Card</th>
+                        <th>What It Shows</th>
+                        <th>Why It Matters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Total Dial Attempts</strong></td>
+                        <td>Total number of call records in the current filtered view. Includes all attempts (1 through 4) across all customers.</td>
+                        <td>Tells you the total dialing volume for the period.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Connected Calls</strong><br><span class="badge badge-green">% Contactability</span></td>
+                        <td>Calls where the customer actually answered. The percentage below is the <strong>contactability rate</strong> = Connected ÷ Total Attempted.</td>
+                        <td>Higher is better. Industry benchmark is typically 15–25% for collection bots.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Promise to Pay (PTP)</strong><br><span class="badge badge-amber">% Intent Rate</span></td>
+                        <td>Number of connected calls where the customer agreed to pay (PTP), already paid, or acknowledged the debt. Percentage = PTP ÷ Connected.</td>
+                        <td>Key conversion metric — shows how many live conversations resulted in a positive commitment.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Avg Talk Time</strong></td>
+                        <td>Average call duration in seconds for successfully connected calls. Shows N/A if duration data is not included in the uploaded log file.</td>
+                        <td>Longer talk times indicate more meaningful conversations with customers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Attempt Breakdown</strong></td>
+                        <td>Below the Total Dial card, a small inline text shows how many calls were on Attempt 1, 2, 3, and 4.</td>
+                        <td>Helps understand retry distribution. Most connections typically happen on Attempt 1.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ══ 4. FILTERS ═════════════════════════════════ -->
+        <section class="guide-section" id="filters">
+            <div class="section-eyebrow"><span class="step-pill">Section 4</span> Dashboard</div>
+            <h2 class="section-title">Filter &amp; Search</h2>
+            <p class="section-intro">The filter toolbar lets you narrow down the data to exactly what you want to see. All KPI cards, charts, and the call table update instantly when you change a filter.</p>
+            <hr class="section-rule">
+
+            <table class="guide-table">
+                <thead>
+                    <tr><th>Filter</th><th>How to Use</th><th>Example</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Search Box</strong></td>
+                        <td>Type a mobile number (MDN) or account number. Partial matching is supported — type just the last 4 digits of a phone number.</td>
+                        <td>Type <code>7965</code> to find all calls to numbers ending in 7965.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>From / To Date</strong></td>
+                        <td>Pick a start and end date to see only calls from that period. Dates auto-populate to the full range of the dataset on load.</td>
+                        <td>Set From: <code>05-Jun-2026</code> To: <code>05-Jun-2026</code> to see a single day.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>All Outcomes</strong></td>
+                        <td>Dropdown to filter by call result: All / Connected Only / Failed Only.</td>
+                        <td>Select <em>Connected Only</em> to see only successful calls.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>All Attempts</strong></td>
+                        <td>Filter by which retry attempt the call was on (1 through 4). Each customer can be dialed up to 4 times.</td>
+                        <td>Select <em>Attempt 1</em> to see first-time dials only.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>All Dispositions</strong></td>
+                        <td>Filter by the call outcome label (disposition). Populated dynamically from the dataset — only values present in the data appear here.</td>
+                        <td>Select <em>Customer Acknowledged</em> to see all calls with that outcome.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reset Button</strong></td>
+                        <td>Clears all filters back to their default state (full date range, all statuses, all attempts, all dispositions).</td>
+                        <td>Click <em>Reset</em> after drilling down to return to the full view.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-green">
+                <span class="alert-icon">✅</span>
+                <div><strong>Tip:</strong> Filters are combined — you can, for example, filter by <em>Connected Only</em> + <em>Attempt 1</em> + <em>PTP</em> to see all first-attempt successful calls that resulted in a promise to pay. All metrics update instantly.</div>
+            </div>
+        </section>
+
+        <!-- ══ 5. CHARTS ══════════════════════════════════ -->
+        <section class="guide-section" id="charts">
+            <div class="section-eyebrow"><span class="step-pill">Section 5</span> Dashboard</div>
+            <h2 class="section-title">Analytics Charts</h2>
+            <p class="section-intro">Four interactive charts visualize the call data. All charts respond to your filters — changing a date or disposition filter instantly updates every chart.</p>
+            <hr class="section-rule">
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#3b82f6;"></span>📈 Chart 1 — Call Hourly Dialing Activity <span class="badge badge-blue" style="margin-left:8px;">Area Chart</span></div>
+                <div class="mock-chart" style="height:80px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(59,130,246,0.1) 0%,transparent 100%);border-top:3px solid #3b82f6;">
+                    📊 &nbsp; Total Attempted vs Connected — Hour by Hour
+                </div>
+                <p style="font-size:0.875rem;color:var(--muted);line-height:1.6;">Shows two area lines: <strong>Total Attempted</strong> (all calls placed) and <strong>Connected Calls</strong> (answered calls) plotted by hour and date. Useful to identify peak calling hours and best-performing time slots. Hover over any point to see exact numbers.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#10b981;"></span>🍩 Chart 2 — Telecom Outcome Distribution <span class="badge badge-green" style="margin-left:8px;">Donut Chart</span></div>
+                <div class="mock-chart" style="height:80px;display:flex;align-items:center;justify-content:center;">
+                    🟢 Connected &nbsp;|&nbsp; 🟡 User Busy &nbsp;|&nbsp; 🔴 No Answer &nbsp;|&nbsp; 🔵 Network Issue
+                </div>
+                <p style="font-size:0.875rem;color:var(--muted);line-height:1.6;">Breaks down all calls by their telecom result code. The center of the donut shows the total call count. Hover over a segment to see the count and percentage.</p>
+                <table class="guide-table" style="margin-top:12px;">
+                    <thead><tr><th>Colour</th><th>Telecom Code</th><th>Meaning</th></tr></thead>
+                    <tbody>
+                        <tr><td><span style="color:#10b981;">●</span> Green</td><td>Code 0</td><td>Call Connected Successfully</td></tr>
+                        <tr><td><span style="color:#f59e0b;">●</span> Amber</td><td>Code 16</td><td>User Busy / Customer Hung Up</td></tr>
+                        <tr><td><span style="color:#ef4444;">●</span> Red</td><td>Code 19</td><td>No Answer / Alerted But Not Picked Up</td></tr>
+                        <tr><td><span style="color:#3b82f6;">●</span> Blue</td><td>Code 34</td><td>Network Congestion / Phone Switched Off / Out of Coverage</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#8b5cf6;"></span>📊 Chart 3 — Successful Call Disposition Breakdown <span class="badge badge-purple" style="margin-left:8px;">Bar Chart</span></div>
+                <div class="mock-chart" style="height:80px;display:flex;align-items:center;justify-content:center;">
+                    📋 &nbsp; Top 8 Dispositions from Connected Calls — Horizontal Bars
+                </div>
+                <p style="font-size:0.875rem;color:var(--muted);line-height:1.6;">Shows only calls that were connected, grouped by the AI's recorded disposition (customer intent). The longest bar is the most common outcome. The top 8 dispositions are shown. Useful for understanding what customers are saying when they answer.</p>
+                <div class="disp-pills">
+                    <span class="badge badge-purple">Customer Acknowledged</span>
+                    <span class="badge badge-green">PTP</span>
+                    <span class="badge badge-amber">Already Paid</span>
+                    <span class="badge badge-blue">Callback Requested</span>
+                    <span class="badge badge-red">Not Interested</span>
+                    <span class="badge" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;">Language Barrier</span>
+                    <span class="badge" style="background:#fdf4ff;color:#7e22ce;border:1px solid #e9d5ff;">Wrong Number</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#f59e0b;"></span>📉 Chart 4 — Connection Success Rate by Attempt <span class="badge badge-amber" style="margin-left:8px;">Column Chart</span></div>
+                <div class="mock-chart" style="height:80px;display:flex;align-items:center;justify-content:center;">
+                    📊 &nbsp; % Success Rate — Attempt 1 | Attempt 2 | Attempt 3 | Attempt 4
+                </div>
+                <p style="font-size:0.875rem;color:var(--muted);line-height:1.6;">Shows what percentage of calls were successfully connected on each attempt number. Typically Attempt 1 has the highest rate. This chart helps evaluate whether retry strategies are effective — if Attempt 3 and 4 have very low success rates, the retry schedule may need adjustment.</p>
+            </div>
+        </section>
+
+        <!-- ══ 6. TABLE ═══════════════════════════════════ -->
+        <section class="guide-section" id="table">
+            <div class="section-eyebrow"><span class="step-pill">Section 6</span> Dashboard</div>
+            <h2 class="section-title">Call Records Table</h2>
+            <p class="section-intro">Below the charts is a paginated table of every individual call record. This is your raw data view — each row is one call attempt to one customer.</p>
+            <hr class="section-rule">
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#3b82f6;"></span>Table Columns Explained</div>
+                <table class="guide-table">
+                    <thead><tr><th>Column</th><th>What It Shows</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Mobile (MDN)</strong></td><td>Customer's mobile number. Masked by default as <code>+91 ******7965</code>. Click <em>Reveal MDNs</em> to see the full number.</td></tr>
+                        <tr><td><strong>Account No</strong></td><td>The masked Gold Loan account number, e.g. <code>XXXX112X8802</code>. Partially masked for security.</td></tr>
+                        <tr><td><strong>Dial Status</strong></td><td><span class="badge badge-green">Connected</span> = call was answered. <span class="badge badge-red">Failed</span> = call was not answered or rejected.</td></tr>
+                        <tr><td><strong>Attempt</strong></td><td><span class="badge badge-blue">Attempt 1</span> through <span class="badge badge-blue">Attempt 4</span> — shows which retry this was for the customer.</td></tr>
+                        <tr><td><strong>Duration</strong></td><td>Talk time in seconds for connected calls. Shows <code>—</code> if duration was not captured in the log file.</td></tr>
+                        <tr><td><strong>Disposition</strong></td><td>The customer's intent or call outcome as recorded by the AI. Only shows for connected calls.</td></tr>
+                        <tr><td><strong>Telecom Cause</strong></td><td>The telecom error code. <code>Code 0</code> = Success, <code>Code 19</code> = No Answer, <code>Code 16</code> = Busy, <code>Code 34</code> = Network Issue. Hover over the badge to see the full description.</td></tr>
+                        <tr><td><strong>Dial Timestamp</strong></td><td>The date and time when this call was placed, e.g. <code>05-Jun-2026 17:59</code>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#10b981;"></span>Table Controls</div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num" style="background:#10b981;">🔍</div>
+                        <div class="step-body">
+                            <h4>Reveal / Mask Phone Numbers (MDNs)</h4>
+                            <p>Click the <strong>"Reveal MDNs"</strong> button above the table to show full phone numbers. Click again (now labeled "Mask MDNs") to re-hide them. This is a privacy control — use Reveal only when you need to call a specific customer.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background:#10b981;">📄</div>
+                        <div class="step-body">
+                            <h4>Rows per Page</h4>
+                            <p>Use the dropdown (10 / 25 / 50 / 100 rows) to control how many records appear per page. The pagination below shows which entries you're viewing and lets you jump between pages.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background:#10b981;">👆</div>
+                        <div class="step-body">
+                            <h4>Click Any Row to Open Call Details</h4>
+                            <p>Click anywhere on a table row to open the <strong>Call Detail Drawer</strong> on the right side. This shows the full call timeline, all metrics, and — for connected calls — the complete AI conversation transcript.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background:#10b981;">◀▶</div>
+                        <div class="step-body">
+                            <h4>Pagination</h4>
+                            <p>Use the page buttons at the bottom of the table to navigate. The text on the left shows the current range, e.g. <em>"Showing 26 to 50 of 2,096 entries"</em>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══ 7. DRAWER ══════════════════════════════════ -->
+        <section class="guide-section" id="drawer">
+            <div class="section-eyebrow"><span class="step-pill">Section 7</span> Dashboard</div>
+            <h2 class="section-title">Call Detail Drawer</h2>
+            <p class="section-intro">When you click a row in the table, a detailed panel slides in from the right. This is the most informative view in the portal — it shows the full story of a single call from start to finish.</p>
+            <hr class="section-rule">
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#6366f1;"></span>What's Inside the Drawer</div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num" style="background:#6366f1;">📱</div>
+                        <div class="step-body">
+                            <h4>Customer Header</h4>
+                            <p>Shows the masked (or revealed) phone number, account number, and a <span class="badge badge-green">Connected</span> or <span class="badge badge-red">Failed</span> status badge. The avatar circle is green for connected calls and red for failed ones.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background:#6366f1;">⏱️</div>
+                        <div class="step-body">
+                            <h4>Call Process Timeline</h4>
+                            <p>A visual step-by-step timeline showing exactly what happened during the call:</p>
+                            <ul style="margin-top:8px;margin-left:16px;font-size:0.85rem;color:var(--muted);line-height:1.8;">
+                                <li><strong>Lead Queued</strong> — The call was added to the dialing queue</li>
+                                <li><strong>Voice Bot Dialing</strong> — The bot placed Attempt #N to the customer</li>
+                                <li><strong>Call Connected ✅</strong> or <strong>Connection Failed ❌</strong> — Result with reason code</li>
+                                <li><strong>Disposition Captured</strong> — (Connected calls only) The intent the AI recorded</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background:#6366f1;">📊</div>
+                        <div class="step-body">
+                            <h4>Call Log Metrics</h4>
+                            <p>Four data boxes showing: <strong>Dial Time</strong>, <strong>Talk Time</strong>, <strong>Attempt Count</strong>, and <strong>Telecom Code</strong> with its full description (e.g. "No Answer / Alerted But No Pick Up").</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background:#6366f1;">💬</div>
+                        <div class="step-body">
+                            <h4>AI Voice Bot Dialogue Transcript</h4>
+                            <p>Only appears for <strong>connected calls that have transcription data</strong>. This section shows:</p>
+                            <ul style="margin-top:8px;margin-left:16px;font-size:0.85rem;color:var(--muted);line-height:1.8;">
+                                <li><strong>AI Dialogue Summary</strong> — A one-paragraph AI-generated summary of the entire conversation</li>
+                                <li><strong>Chat Bubbles</strong> — The full conversation, turn-by-turn, showing <em>RBL BOT (Priya)</em> and <em>Customer</em> messages</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num" style="background:#6366f1;">✖️</div>
+                        <div class="step-body">
+                            <h4>Closing the Drawer</h4>
+                            <p>Click the <strong>✕</strong> button in the top-right of the drawer, click anywhere on the dark overlay behind it, or press <kbd style="background:#f1f5f9;padding:1px 6px;border-radius:4px;border:1px solid #e2e8f0;font-size:0.8rem;">Escape</kbd> on your keyboard to close.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-blue">
+                <span class="alert-icon">💡</span>
+                <div><strong>How to find transcript calls:</strong> Use the filter bar to select <em>Connected Only</em>, then click through rows until you see the transcript section appear. Calls that have transcripts are the most valuable — they let you verify what the AI said to the customer verbatim.</div>
+            </div>
+        </section>
+
+        <!-- ══ 8. UPLOAD ══════════════════════════════════ -->
+        <section class="guide-section" id="upload">
+            <div class="section-eyebrow"><span class="step-pill">Section 8</span> Admin Features</div>
+            <h2 class="section-title">Upload New Log File</h2>
+            <p class="section-intro">Admin users can replace the existing dataset with a new Excel log file. This is how you update the portal with fresh call data after each dialing campaign.</p>
+            <hr class="section-rule">
+
+            <div class="alert alert-red">
+                <span class="alert-icon">🔐</span>
+                <div><strong>Admin only.</strong> The Upload Portal is only accessible when logged in as <code>admin</code>. Client users will see an "Access Denied" message if they try to access it directly.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#ef4444;"></span>How to Upload a New Log File</div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h4>Go to Upload Portal</h4>
+                            <p>Click <strong>"Upload Portal"</strong> in the top navigation bar (visible only when logged in as Admin). You will be taken to the file import page.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h4>Prepare Your Excel File</h4>
+                            <p>Ensure your Excel file is in <strong>.xlsx or .xls format</strong> and follows the same column structure as the original log. Required columns: <code>msisdn</code>, <code>record_at_queue</code>, <code>call_status</code>, <code>err_code</code>, <code>Attempt</code>, <code>MASKED_ACCT_NO</code>, <code>Disposition</code>, <code>summary</code>, <code>Transcription</code>. Maximum file size: 25MB.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h4>Drop or Browse File</h4>
+                            <p>Either <strong>drag and drop</strong> your Excel file onto the upload zone, or click the zone to open the file picker. The portal will only accept .xlsx and .xls files.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <h4>Wait for Import</h4>
+                            <p>A progress bar will show the import stages: Reading → Parsing → Normalizing → Saving. This takes a few seconds depending on file size. You will see a success summary with total records, connected/failed counts, and PTP count.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">5</div>
+                        <div class="step-body">
+                            <h4>Return to Dashboard</h4>
+                            <p>Click <strong>"Go to Dashboard"</strong> or click the Dashboard link in the navigation. The new data will load automatically — all charts, KPIs and tables will reflect the freshly imported file.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ══ 9. THEME ═══════════════════════════════════ -->
+        <section class="guide-section" id="theme">
+            <div class="section-eyebrow"><span class="step-pill">Section 9</span> Settings</div>
+            <h2 class="section-title">Theme &amp; Display Settings</h2>
+            <p class="section-intro">The portal supports Dark Mode (default) and Light Mode. Your theme preference is saved in the browser — it persists even after closing the tab.</p>
+            <hr class="section-rule">
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#f59e0b;"></span>How to Switch Theme</div>
+                <p style="font-size:0.875rem;color:var(--muted);margin-bottom:16px;">Click the <strong>☀️ Sun / 🌙 Moon icon</strong> button in the top-right navigation bar. The entire portal — charts, cards, table, and drawer — switches theme instantly.</p>
+                <div style="display:flex;gap:16px;">
+                    <div style="flex:1;background:#060b16;border-radius:10px;padding:16px;color:white;">
+                        <div style="font-size:0.7rem;font-weight:800;letter-spacing:1px;opacity:0.5;margin-bottom:6px;">🌙 DARK MODE (DEFAULT)</div>
+                        <div style="font-size:0.85rem;opacity:0.8;">Deep navy background, glassmorphism cards, blue/red accent glow. Best for extended use and presentations.</div>
+                    </div>
+                    <div style="flex:1;background:#f8fafc;border-radius:10px;padding:16px;border:1px solid var(--border);">
+                        <div style="font-size:0.7rem;font-weight:800;letter-spacing:1px;color:var(--muted);margin-bottom:6px;">☀️ LIGHT MODE</div>
+                        <div style="font-size:0.85rem;color:var(--muted);">Clean white background with subtle shadows. Best for printing, screen sharing in bright rooms.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon-dot" style="background:#3b82f6;"></span>Refresh Data</div>
+                <p style="font-size:0.875rem;color:var(--muted);">The <strong>Refresh Data</strong> button in the top information banner reloads all records from the browser's local database without requiring a page reload. Use this if you've just uploaded a new file from another tab and want to sync the current view.</p>
+            </div>
+        </section>
+
+        <!-- ══ 10. GLOSSARY ══════════════════════════════ -->
+        <section class="guide-section" id="glossary">
+            <div class="section-eyebrow"><span class="step-pill">Section 10</span> Reference</div>
+            <h2 class="section-title">Glossary of Terms</h2>
+            <p class="section-intro">Quick reference for all technical and business terms used in the portal.</p>
+            <hr class="section-rule">
+
+            <table class="guide-table">
+                <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>MDN</strong></td><td>Mobile Dialing Number — the customer's mobile phone number used to place the call.</td></tr>
+                    <tr><td><strong>Attempt</strong></td><td>The retry count for a specific customer. The system dials each customer up to 4 times before stopping. Attempt 1 = first try, Attempt 4 = last try.</td></tr>
+                    <tr><td><strong>call_status: succ</strong></td><td>The call was successfully connected — the customer answered the phone.</td></tr>
+                    <tr><td><strong>call_status: fail</strong></td><td>The call was not connected — the customer did not answer, was busy, or the network failed.</td></tr>
+                    <tr><td><strong>Disposition</strong></td><td>The outcome or intent captured by the AI during a connected call. Examples: PTP (Promise to Pay), Already Paid, Customer Acknowledged, Not Interested, Callback Requested.</td></tr>
+                    <tr><td><strong>PTP</strong></td><td>Promise to Pay — the customer verbally agreed to make a payment. This is the most valuable outcome.</td></tr>
+                    <tr><td><strong>Contactability Rate</strong></td><td>Percentage of total calls that were successfully connected = (Connected ÷ Total Attempts) × 100.</td></tr>
+                    <tr><td><strong>Intent Conversion Rate</strong></td><td>Percentage of connected calls that resulted in a positive outcome (PTP / Paid / Acknowledged) = (PTP count ÷ Connected) × 100.</td></tr>
+                    <tr><td><strong>Telecom Code 0</strong></td><td>Success — call connected.</td></tr>
+                    <tr><td><strong>Telecom Code 16</strong></td><td>User Busy / Call Hung Up — customer's line was busy or they disconnected immediately.</td></tr>
+                    <tr><td><strong>Telecom Code 19</strong></td><td>No Answer / Alerted But No Pick Up — the customer's phone rang but was not answered.</td></tr>
+                    <tr><td><strong>Telecom Code 34</strong></td><td>Network Congestion / Phone Switched Off / Out of Coverage — the call could not be routed.</td></tr>
+                    <tr><td><strong>Transcription</strong></td><td>A verbatim text record of the AI voice bot's conversation with the customer, broken down turn-by-turn.</td></tr>
+                    <tr><td><strong>AI Summary</strong></td><td>A short paragraph auto-generated by the AI summarizing the key points of a conversation (what was discussed, what the customer agreed to, etc.).</td></tr>
+                    <tr><td><strong>IndexedDB</strong></td><td>The browser's built-in database used to store call records locally. Data stays on the device — it is never sent to an external server.</td></tr>
+                    <tr><td><strong>RBL BOT (Priya)</strong></td><td>The AI voice bot persona used for Gold Loan outreach calls. "Priya" is the name the bot introduces itself with.</td></tr>
+                    <tr><td><strong>MASKED_ACCT_NO</strong></td><td>The Gold Loan account number with most digits replaced by X for privacy, e.g. <code>XXXX112X8802</code>.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-green" style="margin-top:32px;">
+                <span class="alert-icon">📞</span>
+                <div>
+                    <strong>Need help?</strong> Contact iKonTel support for any technical issues with the portal.<br>
+                    🌐 <a href="https://www.ikontel.com" target="_blank" style="color:inherit;">www.ikontel.com</a>
+                </div>
+            </div>
+
+            <div style="text-align:center;padding:40px 0 20px;border-top:1px solid var(--border);margin-top:40px;">
+                <img src="https://www.rbl.bank.in/themes/custom/rbl_bank/images/rbl.svg" alt="RBL" style="height:28px;margin-bottom:12px;opacity:0.6;">
+                <div style="font-size:0.75rem;color:var(--muted);">RBL Bank Gold Loan Voice Bot Analytics Portal · Powered by iKonTel · Version 1.0 · June 2026</div>
+            </div>
+        </section>
+
+    </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+    // Highlight active sidebar link on scroll
+    const sections = document.querySelectorAll('.guide-section');
+    const navLinks = document.querySelectorAll('.sidebar nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                const activeLink = document.querySelector(`.sidebar nav a[href="#${entry.target.id}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

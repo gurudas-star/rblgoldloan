@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBL Bank Gold Loan Voice Bot - Performance Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Theme script immediately to avoid rendering flash -->
+    <script src="theme.js"></script>
+</head>
+
+<body>
+
+    <!-- Splash Initialization Loader -->
+    <div id="splash-loader" class="splash-overlay">
+        <div class="spinner"></div>
+        <div class="splash-title">RBL Bank Gold Loan Voice Bot</div>
+        <div id="splash-message" class="splash-message">Initializing database logs...</div>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="https://www.rbl.bank.in/themes/custom/rbl_bank/images/rbl.svg" alt="RBL Logo"
+                style="height: 38px; width: auto; object-fit: contain;">
+            <div class="logo-text">
+                <h1>RBL Bank Gold Loan</h1>
+                <span>VOICE BOT PORTAL</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="disposition.html" class="btn btn-text">
+                <i data-lucide="bar-chart-3"></i> Summary
+            </a>
+            <a href="index.html" class="btn btn-text active">
+                <i data-lucide="layout-dashboard"></i> Call Analytics
+            </a>
+            <a href="agent.html" class="btn btn-text">
+                <i data-lucide="users"></i> Agent Records
+            </a>
+
+            <!-- Admin-only Link (Hidden for client by default) -->
+            <a href="upload.html" class="btn btn-secondary" id="nav-upload-btn" style="display: none;">
+                <i data-lucide="upload-cloud"></i> Upload File
+            </a>
+
+            <!-- User Guide Link (visible only to admin) -->
+            <a href="guide.html" class="btn btn-text" id="nav-guide-btn" style="display: none;" target="_blank">
+                <i data-lucide="book-open"></i> Guide
+            </a>
+
+            <!-- Dynamic Login/Logout Actions -->
+            <a href="login.html" class="btn btn-primary" id="nav-login-btn">
+                <i data-lucide="log-in"></i> Team Login
+            </a>
+            <button class="btn btn-secondary" id="nav-logout-btn" style="display: none;">
+                <i data-lucide="log-out"></i> Log Out
+            </button>
+
+            <!-- Theme Toggle Button -->
+            <button class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme">
+                <i data-lucide="sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Workspace -->
+    <main class="dashboard-wrapper">
+
+        <!-- Info Banner -->
+        <div class="glass-panel info-banner">
+            <div class="info-banner-left">
+                <h2>RBL Bank Voice Bot performance dashboard</h2>
+                <p>Monitor automated call responses, dialing status, attempt success rates, and customer intent
+                    collections.</p>
+            </div>
+            <div class="info-banner-right" style="display: flex; align-items: center; gap: 12px;">
+                <img src="https://www.ikontel.com/assets/img/logo/iKonTel-logo.png" alt="iKonTel Logo"
+                    style="height: 30px; width: auto; object-fit: contain;">
+                <button class="btn btn-secondary" id="btn-refresh-data" style="margin-left: 12px;">
+                    <i data-lucide="refresh-cw"></i> Refresh Data
+                </button>
+            </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+            <!-- Card 1: Total Leads/Attempts -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>TOTAL DIAL ATTEMPTS</span>
+                    <div class="kpi-icon-container primary">
+                        <i data-lucide="phone-call"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-total-calls">0</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend positive"><i data-lucide="activity"></i> Lead Log</span>
+                        <span class="kpi-details-inline" id="kpi-attempts-detail">from Excel logs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Connected calls -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>CONNECTED CALLS</span>
+                    <div class="kpi-icon-container success">
+                        <i data-lucide="phone-incoming"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-success-calls">0</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend positive" id="kpi-success-rate">0.00%</span>
+                        <span class="kpi-details-inline">contactability rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2.5: Not Connected calls -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>NOT CONNECTED CALLS</span>
+                    <div class="kpi-icon-container danger" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">
+                        <i data-lucide="phone-missed"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-failed-calls" style="color: #ef4444;">0</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend negative" id="kpi-failed-rate" style="color: #ef4444;">0.00%</span>
+                        <span class="kpi-details-inline">unreachable / fail rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: PTP Intent -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>PROMISE TO PAY (PTP)</span>
+                    <div class="kpi-icon-container warning">
+                        <i data-lucide="thumbs-up"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-payments-collected">0</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend positive" id="kpi-payment-rate">0.00%</span>
+                        <span class="kpi-details-inline">intent conversion</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Avg Call Duration -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>AVG TALK TIME</span>
+                    <div class="kpi-icon-container danger">
+                        <i data-lucide="clock"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-avg-duration">0s</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend" id="kpi-total-duration" style="color: var(--color-primary);">0
+                            mins</span>
+                        <span class="kpi-details-inline">total connect time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Toolbar Panel -->
+        <div class="glass-panel toolbar-panel">
+            <div class="filters-group">
+                <!-- Search Input -->
+                <div class="input-container">
+                    <i data-lucide="search" class="input-icon"></i>
+                    <input type="text" id="search-filter" class="input-field input-field-icon search-input"
+                        placeholder="Search MDN or Account...">
+                </div>
+
+                <!-- Date Range Filters -->
+                <div class="input-container">
+                    <span class="date-filter-label">From:</span>
+                    <input type="date" id="date-start-filter" class="input-field"
+                        style="width: 140px; padding: 10px 12px;">
+                </div>
+                <div class="input-container">
+                    <span class="date-filter-label">To:</span>
+                    <input type="date" id="date-end-filter" class="input-field"
+                        style="width: 140px; padding: 10px 12px;">
+                </div>
+
+                <!-- Call Status Dropdown -->
+                <div class="input-container">
+                    <select id="status-filter" class="input-field">
+                        <option value="all">All Outcomes</option>
+                        <option value="succ">Connected Only</option>
+                        <option value="fail">Failed Only</option>
+                    </select>
+                </div>
+
+                <!-- Call Attempt Filter -->
+                <div class="input-container">
+                    <select id="attempt-filter" class="input-field">
+                        <option value="all">All Attempts</option>
+                        <option value="1">Attempt 1</option>
+                        <option value="2">Attempt 2</option>
+                        <option value="3">Attempt 3</option>
+                        <option value="4">Attempt 4</option>
+                    </select>
+                </div>
+
+                <!-- Call Disposition Filter -->
+                <div class="input-container">
+                    <select id="disposition-filter" class="input-field" style="max-width: 200px;">
+                        <option value="all">All Dispositions</option>
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button class="btn btn-secondary" id="btn-reset-filters">
+                    <i data-lucide="rotate-ccw"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Charts Workspace -->
+        <div class="charts-grid">
+            <!-- Call Disposition & Customer Intent Analysis (Dynamic Breakdown) - 12 col -->
+            <div class="glass-panel col-12 disposition-expanded-card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px;">
+                <div class="chart-header" style="margin-bottom: 0;">
+                    <div class="chart-title" style="font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                        <i data-lucide="list-checks" style="color: var(--color-primary); width: 22px; height: 22px;"></i> Call Disposition & Customer Intent Analysis
+                    </div>
+                    <div class="disposition-chart-controls">
+                        <button class="btn btn-secondary btn-sm active" id="btn-disp-chart-main"
+                            style="padding: 6px 12px; font-size: 0.8rem; border-radius: 6px;">Main Categories</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-disp-chart-query"
+                            style="padding: 6px 12px; font-size: 0.8rem; border-radius: 6px;">Query Details</button>
+                    </div>
+                </div>
+
+                <!-- Call Intent Summary Cards Grid -->
+                <div class="disposition-cards-grid" id="disposition-cards-container">
+                    <!-- Populated dynamically by app.js -->
+                </div>
+
+                <div class="disposition-layout" style="margin-top: 0; display: flex; gap: 24px; flex-wrap: wrap;">
+                    <div class="disposition-table-col" style="flex: 1.2; min-width: 300px;">
+                        <div class="disposition-list-header">
+                            <span class="col-lbl">Detailed Breakdown / Nested Categories</span>
+                            <span class="col-val-header">
+                                <span class="val-cnt">Count</span>
+                                <span class="val-pct">Percentage</span>
+                            </span>
+                        </div>
+                        <div id="disposition-list-items" class="disposition-list-body" style="max-height: 380px;">
+                            <!-- Populated dynamically by app.js -->
+                        </div>
+                        <div class="disposition-list-footer">
+                            <span class="col-lbl">Grand Total</span>
+                            <span class="col-val-footer">
+                                <span class="val-cnt" id="disp-total-count">0</span>
+                                <span class="val-pct">100.0%</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="disposition-chart-col" style="flex: 1; min-width: 300px; display: flex; align-items: center; justify-content: center; min-height: 340px;">
+                        <div id="chart-disposition-analysis" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call Activity (Area Chart) - 7 col -->
+            <div class="glass-panel chart-card col-7">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i data-lucide="trending-up"></i> Call Hourly Dialing Activity
+                    </div>
+                </div>
+                <div id="chart-hourly-activity"></div>
+            </div>
+
+            <!-- Call Outcomes (Donut Chart) - 5 col -->
+            <div class="glass-panel chart-card col-5">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i data-lucide="pie-chart"></i> Telecom Outcome Distribution
+                    </div>
+                </div>
+                <div id="chart-payment-breakdown"></div>
+            </div>
+
+            <!-- Successful Call Dispositions (Horizontal Bar Chart) - 6 col -->
+            <div class="glass-panel chart-card col-6">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i data-lucide="list-checks"></i> Call Disposition Breakdown
+                    </div>
+                </div>
+                <div id="chart-disposition-breakdown"></div>
+            </div>
+
+            <!-- Success Rate by Attempt (Bar/Donut Chart) - 6 col -->
+            <div class="glass-panel chart-card col-6">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i data-lucide="bar-chart-3"></i> Connection Success Rate by Attempt
+                    </div>
+                </div>
+                <div id="chart-attempt-success-breakdown"></div>
+            </div>
+        </div>
+
+        <!-- Call Log Table Card -->
+        <div class="glass-panel table-card">
+            <div class="table-header">
+                <div class="table-title">Call Records Database</div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <button class="btn btn-secondary btn-sm" id="btn-toggle-global-mask"
+                        style="padding: 6px 12px; font-size: 0.8rem; border-radius: 6px;"
+                        title="Mask/Unmask numbers for privacy">
+                        <i data-lucide="eye-off" id="global-mask-icon"
+                            style="width: 14px; height: 14px; margin-right: 4px;"></i> <span
+                            id="global-mask-text">Reveal MDNs</span>
+                    </button>
+                    <select id="page-size-selector" class="input-field"
+                        style="padding: 6px 30px 6px 12px; font-size: 0.8rem; border-radius: 6px;">
+                        <option value="10">10 Rows</option>
+                        <option value="25" selected>25 Rows</option>
+                        <option value="50">50 Rows</option>
+                        <option value="100">100 Rows</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table" id="call-logs-table">
+                    <thead>
+                        <tr>
+                            <th>Mobile (MDN)</th>
+                            <th>Account No</th>
+                            <th>Dial Status</th>
+                            <th>Attempt</th>
+                            <th>Duration</th>
+                            <th>Disposition</th>
+                            <th>Telecom Cause</th>
+                            <th>Dial Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Toolbar -->
+            <div class="pagination-container">
+                <div class="pagination-stats" id="pagination-stats-text">
+                    Showing 0 to 0 of 0 entries
+                </div>
+                <div class="pagination-controls" id="pagination-buttons">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Details Modal Slide-Out Drawer -->
+    <div id="details-modal" class="modal-overlay">
+        <div class="details-drawer">
+            <!-- Sticky Header — always visible -->
+            <div class="drawer-header">
+                <div class="drawer-title">Call Profile &amp; Details</div>
+                <button class="btn-close" id="btn-close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable body -->
+            <div class="drawer-body">
+
+                <!-- Graphic Phone Mock -->
+                <div class="call-graphic">
+                    <div class="call-avatar" id="detail-avatar">
+                        <i data-lucide="phone"></i>
+                    </div>
+                    <div>
+                        <h3 id="drawer-mdn-masked">+91 **********</h3>
+                        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 4px;" id="drawer-crn">
+                            Account: -------</p>
+                    </div>
+                    <span class="badge" id="drawer-status-badge">succ</span>
+                </div>
+
+                <!-- Call Process Flow Timeline -->
+                <div class="details-section">
+                    <div class="details-section-title">Call Process Timeline</div>
+                    <div class="timeline-flow" id="detail-timeline">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Call Core Data -->
+                <div class="details-section">
+                    <div class="details-section-title">Call Log Metrics</div>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Dial Time</div>
+                            <div class="detail-value" id="detail-start-time">--:--:--</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Talk Time</div>
+                            <div class="detail-value" id="detail-duration">0s</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Attempt Count</div>
+                            <div class="detail-value" id="detail-attempt">1</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Telecom Code</div>
+                            <div class="detail-value" id="detail-error-code">0</div>
+                        </div>
+                        <div class="detail-item full-width">
+                            <div class="detail-label">Telecom Resolution Message</div>
+                            <div class="detail-value" id="detail-error-msg"
+                                style="font-weight: 600; font-size: 0.85rem; color: var(--text-secondary);">Success
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call Transcript Dialog (Visible if transcription is captured) -->
+                <div class="details-section" id="drawer-transcript-section" style="display: none;">
+                    <div class="details-section-title">AI Voice Bot Dialogue Transcript</div>
+
+                    <!-- AI Summary Block -->
+                    <div id="drawer-summary-block"
+                        style="background: rgba(225, 29, 72, 0.04); border: 1px solid rgba(225, 29, 72, 0.15); border-left: 4px solid var(--color-accent); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px; font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary);">
+                        <strong
+                            style="color: var(--text-primary); display: block; margin-bottom: 4px; font-size: 0.85rem;"><i
+                                data-lucide="sparkles"
+                                style="width: 14px; height: 14px; vertical-align: middle; margin-right: 4px; color: var(--color-accent);"></i>
+                            AI Dialogue Summary</strong>
+                        <span id="detail-summary-text">Summary text...</span>
+                    </div>
+
+                    <!-- Chat Bubbles -->
+                    <div class="chat-container" id="detail-chat-bubbles">
+                        <!-- Bubbles populated dynamically -->
+                    </div>
+                </div>
+
+            </div><!-- end .drawer-body -->
+        </div>
+    </div>
+
+    <!-- Scripts Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="db.js?v=3"></script>
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>

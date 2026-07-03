@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBL Bank Gold Loan - Agent Call Records Dashboard</title>
+    <meta name="description" content="Agent call disposition breakdown dashboard for RBL Bank Gold Loan Voice Bot CC team.">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <style>
+        .agent-kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:24px; }
+        .agent-chart-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+        @media(max-width:900px){ .agent-chart-row{ grid-template-columns:1fr; } }
+        .agent-table-wrap { overflow-x:auto; border-radius:var(--radius-md); }
+        .agent-table { width:100%; border-collapse:collapse; font-size:0.82rem; min-width:900px; }
+        .agent-table thead th { background:rgba(59,130,246,0.10); color:var(--text-secondary); font-weight:700; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.5px; padding:10px 12px; text-align:center; border-bottom:1px solid var(--border-color); white-space:nowrap; }
+        .agent-table thead th:first-child { text-align:left; }
+        .agent-table tbody td { padding:9px 12px; border-bottom:1px solid var(--border-color); color:var(--text-primary); text-align:center; }
+        .agent-table tbody td:first-child { text-align:left; font-weight:600; color:var(--color-primary); white-space:nowrap; }
+        .agent-table tbody tr:hover { background:var(--item-bg); }
+        .agent-table tfoot td { font-weight:800; background:rgba(59,130,246,0.06); border-top:2px solid var(--color-primary); padding:10px 12px; text-align:center; }
+        .agent-table tfoot td:first-child { text-align:left; color:var(--color-primary); }
+        .empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px 20px; gap:16px; color:var(--text-muted); text-align:center; }
+        .empty-state i { width:56px; height:56px; opacity:0.3; }
+        .empty-state h3 { font-size:1.1rem; font-weight:600; color:var(--text-secondary); }
+        .empty-state p { font-size:0.875rem; max-width:400px; line-height:1.6; }
+    </style>
+</head>
+<body>
+    <div id="splash-loader" class="splash-overlay">
+        <div class="spinner"></div>
+        <div class="splash-title">RBL Bank Gold Loan Voice Bot</div>
+        <div id="splash-message" class="splash-message">Loading agent call records...</div>
+    </div>
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="https://www.rbl.bank.in/themes/custom/rbl_bank/images/rbl.svg" alt="RBL Logo" style="height:38px;width:auto;object-fit:contain;">
+            <div class="logo-text"><h1>RBL Bank Gold Loan</h1><span>VOICE BOT PORTAL</span></div>
+        </div>
+        <div class="nav-links">
+            <a href="disposition.html" class="btn btn-text"><i data-lucide="bar-chart-3"></i> Summary</a>
+            <a href="index.html" class="btn btn-text"><i data-lucide="layout-dashboard"></i> Call Analytics</a>
+            <a href="agent.html" class="btn btn-text active"><i data-lucide="users"></i> Agent Records</a>
+            <a href="upload.html" class="btn btn-secondary" id="nav-upload-btn" style="display:none;"><i data-lucide="upload-cloud"></i> Upload File</a>
+            <a href="guide.html" class="btn btn-text" id="nav-guide-btn" style="display:none;" target="_blank"><i data-lucide="book-open"></i> Guide</a>
+            <a href="login.html" class="btn btn-primary" id="nav-login-btn"><i data-lucide="log-in"></i> Team Login</a>
+            <button class="btn btn-secondary" id="nav-logout-btn" style="display:none;"><i data-lucide="log-out"></i> Log Out</button>
+            <button class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme"><i data-lucide="sun"></i></button>
+        </div>
+    </header>
+    <main class="dashboard-wrapper">
+        <div class="glass-panel info-banner">
+            <div class="info-banner-left">
+                <h2>Agent Call Disposition Dashboard</h2>
+                <p>CC team daily call records — connected, not connected, PTP, RNR and all disposition categories.</p>
+            </div>
+            <div class="info-banner-right" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <img src="https://www.ikontel.com/assets/img/logo/iKonTel-logo.png" alt="iKonTel Logo" style="height:30px;width:auto;object-fit:contain;">
+                <button class="btn btn-secondary" id="btn-refresh-agent"><i data-lucide="refresh-cw"></i> Refresh Data</button>
+            </div>
+        </div>
+        <!-- KPI Cards -->
+        <div class="agent-kpi-grid">
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header"><span>TOTAL CONTACTS</span><div class="kpi-icon-container primary"><i data-lucide="phone-call"></i></div></div>
+                <div class="kpi-body"><div class="kpi-value" id="akpi-total">0</div><div class="kpi-footer"><span class="kpi-trend positive"><i data-lucide="activity"></i> All Days</span></div></div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header"><span>CONNECTED</span><div class="kpi-icon-container success"><i data-lucide="phone-incoming"></i></div></div>
+                <div class="kpi-body"><div class="kpi-value" id="akpi-connected" style="color:var(--color-success)">0</div><div class="kpi-footer"><span class="kpi-trend positive" id="akpi-conn-rate">0%</span></div></div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header"><span>NOT CONNECTED</span><div class="kpi-icon-container" style="background:rgba(248,113,113,0.12);color:#f87171;"><i data-lucide="phone-missed"></i></div></div>
+                <div class="kpi-body"><div class="kpi-value" id="akpi-notconn" style="color:#f87171">0</div><div class="kpi-footer"><span class="kpi-trend negative" id="akpi-notconn-rate">0%</span></div></div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header"><span>PTP (Promise to Pay)</span><div class="kpi-icon-container" style="background:rgba(59,130,246,0.12);color:#3b82f6;"><i data-lucide="thumbs-up"></i></div></div>
+                <div class="kpi-body"><div class="kpi-value" id="akpi-ptp" style="color:#3b82f6">0</div><div class="kpi-footer"><span class="kpi-trend positive" id="akpi-ptp-rate">0% of connected</span></div></div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header"><span>RNR</span><div class="kpi-icon-container" style="background:rgba(245,158,11,0.12);color:#f59e0b;"><i data-lucide="phone-off"></i></div></div>
+                <div class="kpi-body"><div class="kpi-value" id="akpi-rnr" style="color:#f59e0b">0</div><div class="kpi-footer"><span class="kpi-details-inline">Ring No Response</span></div></div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header"><span>DAYS ON RECORD</span><div class="kpi-icon-container" style="background:rgba(139,92,246,0.12);color:#8b5cf6;"><i data-lucide="calendar"></i></div></div>
+                <div class="kpi-body"><div class="kpi-value" id="akpi-days" style="color:#8b5cf6">0</div><div class="kpi-footer"><span class="kpi-details-inline">Unique campaign dates</span></div></div>
+            </div>
+        </div>
+        <!-- Charts Row 1 -->
+        <div class="agent-chart-row">
+            <div class="glass-panel" style="padding:24px;">
+                <h3 style="font-weight:700;font-size:0.95rem;margin-bottom:16px;"><i data-lucide="trending-up" style="vertical-align:middle;margin-right:6px;"></i>Daily Call Volume Trend</h3>
+                <div id="chart-agent-daily"></div>
+            </div>
+            <div class="glass-panel" style="padding:24px;">
+                <h3 style="font-weight:700;font-size:0.95rem;margin-bottom:16px;"><i data-lucide="pie-chart" style="vertical-align:middle;margin-right:6px;"></i>Connected vs Not Connected</h3>
+                <div id="chart-agent-donut"></div>
+            </div>
+        </div>
+        <!-- Charts Row 2 -->
+        <div class="agent-chart-row">
+            <div class="glass-panel" style="padding:24px;">
+                <h3 style="font-weight:700;font-size:0.95rem;margin-bottom:16px;"><i data-lucide="bar-chart-2" style="vertical-align:middle;margin-right:6px;"></i>Connected vs Not Connected Per Day</h3>
+                <div id="chart-agent-stacked"></div>
+            </div>
+            <div class="glass-panel" style="padding:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+                    <h3 style="font-weight:700;font-size:0.95rem;margin:0;"><i data-lucide="bar-chart" style="vertical-align:middle;margin-right:6px;"></i>Disposition Breakdown (Grand Totals)</h3>
+                    <div style="display:flex;gap:12px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">
+                        <span style="display:flex;align-items:center;gap:4px;color:var(--color-success);"><span style="width:8px;height:8px;background:var(--color-success);border-radius:50%;display:inline-block;"></span>Connected</span>
+                        <span style="display:flex;align-items:center;gap:4px;color:var(--color-danger);"><span style="width:8px;height:8px;background:var(--color-danger);border-radius:50%;display:inline-block;"></span>Not Connected</span>
+                    </div>
+                </div>
+                <div id="chart-agent-breakdown"></div>
+            </div>
+        </div>
+        <!-- Data Table -->
+        <div class="glass-panel" style="padding:24px;margin-bottom:40px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+                <h3 style="font-weight:700;font-size:0.95rem;"><i data-lucide="table" style="vertical-align:middle;margin-right:6px;"></i>Daily Agent Call Records</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);">Source: CC - Call Disposition_Query</span>
+            </div>
+            <div class="agent-table-wrap" id="agent-table-container"></div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="db.js"></script>
+    <script src="agent.js"></script>
+</body>
+</html>

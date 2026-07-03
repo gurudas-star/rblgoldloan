@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBL Bank Gold Loan Voice Bot - Import Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Theme script immediately to avoid rendering flash -->
+    <script src="theme.js"></script>
+</head>
+<body>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="https://www.rbl.bank.in/themes/custom/rbl_bank/images/rbl.svg" alt="RBL Logo" style="height: 38px; width: auto; object-fit: contain;">
+            <div class="logo-text">
+                <h1>RBL Bank Gold Loan</h1>
+                <span>VOICE BOT PORTAL</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="disposition.html" class="btn btn-text">
+                <i data-lucide="bar-chart-3"></i> Summary
+            </a>
+            <a href="index.html" class="btn btn-text">
+                <i data-lucide="layout-dashboard"></i> Call Analytics
+            </a>
+            <a href="agent.html" class="btn btn-text">
+                <i data-lucide="users"></i> Agent Records
+            </a>
+            <a href="upload.html" class="btn btn-secondary active" id="nav-upload-btn">
+                <i data-lucide="upload-cloud"></i> Upload File
+            </a>
+            <button class="btn btn-secondary" id="nav-logout-btn">
+                <i data-lucide="log-out"></i> Log Out
+            </button>
+            <!-- Theme Toggle Button -->
+            <button class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme">
+                <i data-lucide="sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace (Guarded by JS authentication gate) -->
+    <main class="dashboard-wrapper" style="max-width: 1000px; margin-top: 20px;">
+        
+        <!-- Info Header -->
+        <div class="glass-panel info-banner">
+            <div class="info-banner-left">
+                <h2>Upload Dialer Log Sheets</h2>
+                <p>Import new Microsoft Excel spreadsheet logs (`.xlsx` or `.xls`) to refresh the voice bot analytics dashboard.</p>
+            </div>
+        </div>
+
+        <!-- Import Form Workspace Card -->
+        <div class="glass-panel upload-card" style="padding: 40px; margin-bottom: 24px;">
+            
+            <!-- File Dropzone -->
+            <div class="upload-zone" id="dropzone" style="border: 2px dashed var(--border-color); border-radius: var(--radius-lg); padding: 50px 30px; text-align: center; cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; align-items: center; gap: 16px; background: rgba(255, 255, 255, 0.01);">
+                <div class="upload-icon" style="width: 70px; height: 70px; border-radius: var(--radius-md); background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.15); display: flex; align-items: center; justify-content: center; color: var(--color-primary); font-size: 2rem;">
+                    <i data-lucide="file-spreadsheet"></i>
+                </div>
+                <div class="upload-text">
+                    <h3 style="font-weight: 700; font-size: 1.2rem; margin-bottom: 6px;">Drag & drop your Excel file here</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">or click to browse local files from your computer</p>
+                </div>
+                <input type="file" id="file-input" accept=".xlsx, .xls" style="display: none;">
+            </div>
+
+            <!-- Import Progress Loader -->
+            <div class="upload-progress-container" id="progress-container" style="display: none; padding: 20px 0;">
+                <div class="progress-info" style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.875rem; font-weight: 600;">
+                    <span id="progress-status" style="color: var(--text-secondary);">Reading spreadsheet contents...</span>
+                    <span id="progress-percent" style="color: var(--color-primary);">0%</span>
+                </div>
+                <div class="progress-bar" style="height: 8px; background: var(--input-bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%; height: 100%; background: var(--gradient-primary); transition: width 0.1s ease;"></div>
+                </div>
+            </div>
+
+            <!-- Success Summary Dashboard (Shown post-import) -->
+            <div id="upload-success-panel" style="display: none; border-top: 1px solid var(--border-color); padding-top: 30px; text-align: center;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--color-success); margin-bottom: 20px;">
+                    <i data-lucide="check-circle" style="width: 32px; height: 32px;"></i>
+                    <h2 id="import-success-title" style="font-weight: 700; font-size: 1.5rem;">Data Imported Successfully!</h2>
+                </div>
+                <p id="import-success-desc" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 30px auto; font-size: 0.95rem; line-height: 1.6;">
+                    The client-side browser database (IndexedDB) has been successfully updated with the contents of your spreadsheet. Customers will now see this updated dataset on the dashboard.
+                </p>
+
+                <!-- Stats boxes -->
+                <div class="stats-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto;">
+                    <div class="stat-box" style="background: var(--item-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; text-align: center;">
+                        <div class="stat-label" id="lbl-stat-1" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">TOTAL RECORDS IMPORTED</div>
+                        <div class="stat-value" id="stat-total-records" style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary); margin-top: 6px;">0</div>
+                    </div>
+                    <div class="stat-box" style="background: var(--item-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; text-align: center;">
+                        <div class="stat-label" id="lbl-stat-2" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">CONNECTED / FAIL</div>
+                        <div class="stat-value" id="stat-success-fail" style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 8px;">0 / 0</div>
+                    </div>
+                    <div class="stat-box" style="background: var(--item-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; text-align: center;">
+                        <div class="stat-label" id="lbl-stat-3" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">PTP INTENTS RECORDED</div>
+                        <div class="stat-value" id="stat-ptp-count" style="font-size: 1.75rem; font-weight: 800; color: var(--color-primary); margin-top: 6px;">0</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+                    <a href="index.html" class="btn btn-primary" id="btn-view-analytics">
+                        <i data-lucide="layout-dashboard"></i> View Dashboard Analytics
+                    </a>
+                    <button class="btn btn-secondary" id="btn-upload-another">
+                        <i data-lucide="refresh-ccw"></i> Upload Another File
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- System Maintenance Options Panel -->
+        <div class="glass-panel" style="padding: 24px; display: flex; justify-content: space-between; align-items: center; border-color: rgba(239, 68, 68, 0.15); margin-bottom: 40px;">
+            <div>
+                <h4 style="font-weight: 700; color: #fca5a5; margin-bottom: 4px;">System Operations</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">Perform database maintenance. You can clear the database to upload fresh data.</p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" id="btn-clear-db" style="border-color: rgba(239, 68, 68, 0.4); color: #f87171;">
+                    <i data-lucide="trash-2"></i> Clear Database
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="db.js"></script>
+    <script src="upload.js"></script>
+</body>
+</html>

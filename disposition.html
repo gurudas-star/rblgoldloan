@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBL Bank Gold Loan Voice Bot - Summary Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Theme script immediately to avoid rendering flash -->
+    <script src="theme.js"></script>
+</head>
+
+<body>
+
+    <!-- Splash Initialization Loader -->
+    <div id="splash-loader" class="splash-overlay">
+        <div class="spinner"></div>
+        <div class="splash-title">RBL Bank Gold Loan Voice Bot</div>
+        <div id="splash-message" class="splash-message">Initializing campaign logs...</div>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="https://www.rbl.bank.in/themes/custom/rbl_bank/images/rbl.svg" alt="RBL Logo"
+                style="height: 38px; width: auto; object-fit: contain;">
+            <div class="logo-text">
+                <h1>RBL Bank Gold Loan</h1>
+                <span>VOICE BOT PORTAL</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="disposition.html" class="btn btn-text active">
+                <i data-lucide="bar-chart-3"></i> Summary
+            </a>
+            <a href="index.html" class="btn btn-text">
+                <i data-lucide="layout-dashboard"></i> Call Analytics
+            </a>
+            <a href="agent.html" class="btn btn-text">
+                <i data-lucide="users"></i> Agent Records
+            </a>
+
+            <!-- Admin-only Link (Hidden for client by default) -->
+            <a href="upload.html" class="btn btn-secondary" id="nav-upload-btn" style="display: none;">
+                <i data-lucide="upload-cloud"></i> Upload File
+            </a>
+
+            <!-- User Guide Link (visible only to admin) -->
+            <a href="guide.html" class="btn btn-text" id="nav-guide-btn" style="display: none;" target="_blank">
+                <i data-lucide="book-open"></i> Guide
+            </a>
+
+            <!-- Dynamic Login/Logout Actions -->
+            <a href="login.html" class="btn btn-primary" id="nav-login-btn">
+                <i data-lucide="log-in"></i> Team Login
+            </a>
+            <button class="btn btn-secondary" id="nav-logout-btn" style="display: none;">
+                <i data-lucide="log-out"></i> Log Out
+            </button>
+
+            <!-- Theme Toggle Button -->
+            <button class="btn btn-secondary btn-theme-toggle" id="btn-theme-toggle" title="Toggle Theme">
+                <i data-lucide="sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Workspace -->
+    <main class="dashboard-wrapper">
+
+        <!-- Info Banner -->
+        <div class="glass-panel info-banner">
+            <div class="info-banner-left">
+                <h2>RBL Bank Voice Bot campaign dashboard</h2>
+                <p>Monitor aggregated campaign runs, overall dialing success, and customer response disposition metrics.</p>
+            </div>
+            <div class="info-banner-right" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <img src="https://www.ikontel.com/assets/img/logo/iKonTel-logo.png" alt="iKonTel Logo"
+                    style="height: 30px; width: auto; object-fit: contain;">
+                
+                <button class="btn btn-secondary" id="btn-refresh-data">
+                    <i data-lucide="refresh-cw"></i> Refresh Data
+                </button>
+            </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+            <!-- Card 1: Total Leads Received -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>TOTAL DATA</span>
+                    <div class="kpi-icon-container primary">
+                        <i data-lucide="users"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-total-base">0</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend positive"><i data-lucide="activity"></i> Client Leads</span>
+                        <span class="kpi-details-inline">received for campaigns</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Connected calls (Success) -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>CONNECTED CALLS</span>
+                    <div class="kpi-icon-container success">
+                        <i data-lucide="phone-incoming"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-success-calls">0</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend positive" id="kpi-success-rate">0.00%</span>
+                        <span class="kpi-details-inline">contactability rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Failed calls -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>NOT CONNECTED</span>
+                    <div class="kpi-icon-container danger">
+                        <i data-lucide="phone-off"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-failed-calls">0</div>
+                </div>
+            </div>
+
+            <!-- Card 4: Total Dispositions Recorded -->
+            <div class="glass-panel kpi-card">
+                <div class="kpi-header">
+                    <span>CONNECTED CALL DISPOSITION</span>
+                    <div class="kpi-icon-container warning">
+                        <i data-lucide="list-checks"></i>
+                    </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value" id="kpi-total-disposition">0</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend positive" id="kpi-disposition-rate">0.00%</span>
+                        <span class="kpi-details-inline">of success calls</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Toolbar Panel -->
+        <div class="glass-panel toolbar-panel">
+            <div class="filters-group">
+                <!-- Month Filter -->
+                <div class="input-container">
+                    <span class="date-filter-label">Select Month:</span>
+                    <select id="month-filter" class="input-field" style="min-width: 160px;">
+                        <option value="all">All Months</option>
+                    </select>
+                </div>
+
+                <!-- Date Filter -->
+                <div class="input-container">
+                    <span class="date-filter-label">Select Date:</span>
+                    <select id="date-filter" class="input-field" style="min-width: 180px;">
+                        <option value="all">All Dates</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button class="btn btn-secondary" id="btn-reset-filters">
+                    <i data-lucide="rotate-ccw"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty State Card -->
+        <div class="glass-panel empty-state-card" id="empty-state-container" style="display: none; padding: 60px 40px; text-align: center; margin-bottom: 24px;">
+            <i data-lucide="file-spreadsheet" style="width: 64px; height: 64px; color: var(--text-muted); margin-bottom: 16px;"></i>
+            <h3>No Summary Data Loaded</h3>
+            <p style="color: var(--text-secondary); max-width: 500px; margin: 12px auto 24px auto;">
+                IndexedDB summary records are empty. Administrators can upload campaign summary spreadsheets (e.g. `detail.xlsx`) via the Upload File section.
+            </p>
+            <div id="admin-empty-actions" style="display: none;">
+                <a href="upload.html" class="btn btn-primary">
+                    <i data-lucide="upload-cloud"></i> Go to Upload File
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Graphics Workspace -->
+        <div id="dashboard-graphics-container">
+            <!-- Overall Campaigns Monthly Trend (Line/Column Combined) -->
+            <div class="glass-panel trend-card" style="padding: 24px; margin-bottom: 24px;">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i data-lucide="trending-up"></i> Campaign Runs - Volumetric Trends
+                    </div>
+                </div>
+                <div id="chart-campaign-overall-trend" style="width: 100%; min-height: 350px;"></div>
+            </div>
+
+            <!-- Run-by-Run Grid Section -->
+            <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+                    <i data-lucide="layout-grid" style="color: var(--color-primary);"></i> Campaign Runs Detailed View
+                </h3>
+                <!-- Run pagination controls -->
+                <div style="display: flex; align-items: center; gap: 12px;" id="run-pagination-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Cards Grid Container -->
+            <div class="run-cards-grid" id="run-cards-grid-container" style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 24px;">
+                <!-- Populated dynamically: one big card per run date -->
+            </div>
+
+            <!-- Campaign Summary List Table -->
+            <div class="glass-panel table-card">
+                <div class="table-header">
+                    <div class="table-title">Campaign Runs Ledger</div>
+                    <select id="campaign-page-size" class="input-field" style="padding: 6px 30px 6px 12px; font-size: 0.8rem; border-radius: 6px; width: 110px;">
+                        <option value="5">5 Rows</option>
+                        <option value="10" selected>10 Rows</option>
+                        <option value="25">25 Rows</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="data-table" id="campaign-summary-table">
+                        <thead>
+                            <tr>
+                                <th>Date (Raw)</th>
+                                <th>Date (Parsed)</th>
+                                <th>Total Base Leads</th>
+                                <th>Connected (Succ)</th>
+                                <th>Failed (Fail)</th>
+                                <th>Contactability %</th>
+                                <th>Dispositions Captured</th>
+                                <th>PTP Count</th>
+                                <th>Query Count</th>
+                            </tr>
+                        </thead>
+                        <tbody id="campaign-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Ledger Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-stats" id="campaign-pagination-stats">
+                        Showing 0 to 0 of 0 runs
+                    </div>
+                    <div class="pagination-controls" id="campaign-pagination-buttons">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="db.js?v=3"></script>
+    <script src="campaign.js?v=3"></script>
+</body>
+
+</html>
